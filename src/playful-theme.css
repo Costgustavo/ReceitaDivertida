@@ -127,3 +127,17 @@ body.dark-theme .today-summary { background: linear-gradient(145deg, #202b24, #3
 body.dark-theme .empty-inline { background: rgba(20,29,23,.35); border-color: #506b56; }
 body.dark-theme .tag-pill { background: #413a27; border-color: #665a35; color: #f0d98e; }
 body.dark-theme .chip.selected, body.dark-theme .selection-item.selected { background: #304638; color: #c9e5ce; }
+
+/* Accessibility refinements: preserve the palette while improving text contrast */
+body:not(.dark-theme) {
+  --muted: #5f6c63;
+}
+.content-header .eyebrow {
+  color: #72510b;
+}
+.primary-button {
+  color: #142219;
+}
+body.dark-theme .primary-button {
+  color: #142219;
+}
