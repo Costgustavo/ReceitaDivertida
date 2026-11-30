@@ -46,3 +46,5 @@ body:not(.dark-theme){--planner-filled:#e3f0e5}
 .sidebar{min-height:72px;padding-top:8px;padding-bottom:8px}.brand-logo{width:auto;height:44px;max-width:180px;object-fit:contain;display:block;border-radius:0;background:transparent}.auth-brand img{width:min(260px,70vw);height:auto;max-width:100%;object-fit:contain}
 @media(max-width:900px){.brand-logo{height:40px;max-width:160px}}
 @media(max-width:580px){.brand-logo{height:36px;max-width:140px}}
+
+.recipe-link h2{margin:0;font-size:1.05rem;font-family:"Manrope",sans-serif;letter-spacing:inherit}
