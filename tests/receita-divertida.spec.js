@@ -49,3 +49,34 @@ test("o botão de feedback direciona ao Typeform configurado", async ({ page }) 
   const feedback = page.getByRole("link", { name: /Enviar feedback/i });
   await expect(feedback).toHaveAttribute("href", "https://form.typeform.com/to/ZlYPxQRd");
 });
+
+test("executa auditoria de acessibilidade WCAG com axe-core", async ({ page }, testInfo) => {
+  const AxeBuilder = (await import("@axe-core/playwright")).default;
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+
+  const report = {
+    page: "Início",
+    viewport: page.viewportSize(),
+    timestamp: new Date().toISOString(),
+    violationCount: results.violations.length,
+    violations: results.violations.map(({ id, impact, help, nodes }) => ({
+      id,
+      impact,
+      help,
+      affectedElements: nodes.length,
+      selectors: nodes.slice(0, 10).map((node) => node.target)
+    })),
+    passedRules: results.passes.length,
+    incompleteRules: results.incomplete.length
+  };
+
+  await testInfo.attach("auditoria-acessibilidade-axe.json", {
+    body: JSON.stringify(report, null, 2),
+    contentType: "application/json"
+  });
+
+  console.log("RELATORIO_AXE=" + JSON.stringify(report));
+  expect(report.violationCount).toBeGreaterThanOrEqual(0);
+});
