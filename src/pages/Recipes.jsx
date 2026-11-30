@@ -68,7 +68,7 @@ export default function RecipesPage({ recipes, favorites, onToggleFavorite }) {
 
       <div className="recipe-grid">
         {visibleRecipes.map((recipe) => (
-          <RecipeCard key={recipe.id} recipe={recipe} favorite={favorites.includes(recipe.id)} onToggleFavorite={onToggleFavorite} />
+          <RecipeCard key={recipe.id} recipe={recipe} favorite={favorites.includes(recipe.id)} onToggleFavorite={onToggleFavorite} headingLevel={2} />
         ))}
       </div>
 
