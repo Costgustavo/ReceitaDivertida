@@ -16,7 +16,7 @@ export default function RecipeFilters({
   onClear
 }) {
   return (
-    <section className="filters-panel">
+    <section className="filters-panel" aria-label="Filtros de receitas">
       <SearchBar value={query} onChange={setQuery} />
 
       <div className="filter-row">
