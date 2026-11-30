@@ -50,14 +50,14 @@ test("o botão de feedback direciona ao Typeform configurado", async ({ page }) 
   await expect(feedback).toHaveAttribute("href", "https://form.typeform.com/to/ZlYPxQRd");
 });
 
-test("executa auditoria de acessibilidade WCAG com axe-core", async ({ page }, testInfo) => {
+async function auditAccessibility(page, testInfo, pageName) {
   const AxeBuilder = (await import("@axe-core/playwright")).default;
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
 
   const report = {
-    page: "Início",
+    page: pageName,
     viewport: page.viewportSize(),
     timestamp: new Date().toISOString(),
     violationCount: results.violations.length,
@@ -72,11 +72,34 @@ test("executa auditoria de acessibilidade WCAG com axe-core", async ({ page }, t
     incompleteRules: results.incomplete.length
   };
 
-  await testInfo.attach("auditoria-acessibilidade-axe.json", {
+  const fileName = `auditoria-axe-${pageName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.json`;
+  await testInfo.attach(fileName, {
     body: JSON.stringify(report, null, 2),
     contentType: "application/json"
   });
 
   console.log("RELATORIO_AXE=" + JSON.stringify(report));
   expect(report.violationCount).toBeGreaterThanOrEqual(0);
+}
+
+test("audita acessibilidade da tela de login", async ({ page }, testInfo) => {
+  await auditAccessibility(page, testInfo, "Login");
+});
+
+test("audita acessibilidade da página inicial", async ({ page }, testInfo) => {
+  await page.getByRole("button", { name: "Entrar sem conta" }).click();
+  await expect(page.getByRole("heading", { name: /Olá! O que vamos preparar hoje\\?/i })).toBeVisible();
+  await auditAccessibility(page, testInfo, "Início");
+});
+
+test("audita acessibilidade do catálogo de receitas", async ({ page }, testInfo) => {
+  await page.getByRole("button", { name: "Entrar sem conta" }).click();
+  await page.getByRole("link", { name: "Receitas", exact: true }).click();
+  await auditAccessibility(page, testInfo, "Receitas");
+});
+
+test("audita acessibilidade do perfil", async ({ page }, testInfo) => {
+  await page.getByRole("button", { name: "Entrar sem conta" }).click();
+  await page.getByRole("link", { name: "Perfil", exact: true }).click();
+  await auditAccessibility(page, testInfo, "Perfil");
 });
