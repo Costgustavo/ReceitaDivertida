@@ -64,7 +64,7 @@ export default function LoginPage({ onLogin }) {
 
   return (
     <main className="auth-page">
-      <section className="auth-intro">
+      <div className="auth-intro">
         <div className="auth-brand"><img src="/images/recipes/Assets/Logo-transparent.png" alt="Receita Divertida" /></div>
         <div className="auth-copy">
           <span className="eyebrow">Seu cantinho na cozinha</span>
@@ -72,7 +72,7 @@ export default function LoginPage({ onLogin }) {
           <p>Organize suas refeições, descubra novos sabores e cozinhe no seu ritmo.</p>
         </div>
         <div className="auth-note"><span>🍃</span><p>Seus favoritos e planejamentos ficam guardados neste dispositivo.</p></div>
-      </section>
+      </div>
 
       <section className="auth-panel" aria-labelledby="auth-title">
         <div className="auth-panel-heading">
@@ -82,9 +82,9 @@ export default function LoginPage({ onLogin }) {
           <p>{mode === "login" ? "Entre para continuar sua jornada." : "Comece a montar sua cozinha ideal."}</p>
         </div>
 
-        <div className="auth-tabs" role="tablist" aria-label="Autenticação">
-          <button type="button" className={mode === "login" ? "active" : ""} onClick={() => switchMode("login")}>Entrar</button>
-          <button type="button" className={mode === "register" ? "active" : ""} onClick={() => switchMode("register")}>Criar conta</button>
+        <div className="auth-tabs" role="group" aria-label="Tipo de acesso">
+          <button type="button" className={mode === "login" ? "active" : ""} aria-pressed={mode === "login"} onClick={() => switchMode("login")}>Entrar</button>
+          <button type="button" className={mode === "register" ? "active" : ""} aria-pressed={mode === "register"} onClick={() => switchMode("register")}>Criar conta</button>
         </div>
 
         <form className="auth-form" onSubmit={handleSubmit}>
