@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page.getByRole("button", { name: "Entrar sem conta" }).click();
   await expect(page.getByRole("heading", { name: /Olá! O que vamos preparar hoje\?/i })).toBeVisible();
 });
