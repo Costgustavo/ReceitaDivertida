@@ -141,3 +141,37 @@ body:not(.dark-theme) {
 body.dark-theme .primary-button {
   color: #142219;
 }
+
+
+/* WCAG 2.1 AA: reforço de contraste nos textos auxiliares */
+body:not(.dark-theme) {
+  --muted: #526057;
+}
+body:not(.dark-theme) .small-label {
+  color: #35553d;
+  background: #e6f4e9;
+}
+body:not(.dark-theme) .tag-pill {
+  color: #60480f;
+  background: #fff5d8;
+}
+body.dark-theme .small-label {
+  color: #d5e8d7;
+  background: #304638;
+}
+body.dark-theme .tag-pill {
+  color: #f0d98e;
+  background: #413a27;
+}
+.feedback-landmark {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+}
+@media (max-width: 580px) {
+  .feedback-landmark {
+    right: 16px;
+    bottom: 16px;
+  }
+}
