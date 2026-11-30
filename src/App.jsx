@@ -186,7 +186,8 @@ function App() {
           </Routes>
         </main>
 
-        <a
+        <aside aria-label="Feedback" className="feedback-landmark">
+          <a
           href="https://form.typeform.com/to/ZlYPxQRd"
           target="_blank"
           rel="noopener noreferrer"
@@ -215,7 +216,8 @@ function App() {
         >
           <MessageCircle size={18} aria-hidden="true" />
           <span>Enviar feedback</span>
-        </a>
+          </a>
+        </aside>
       </div>
     </BrowserRouter>
   );
