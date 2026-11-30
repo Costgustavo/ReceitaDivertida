@@ -2,10 +2,10 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const routes = [
-  { name: "início", path: "/", guest: true },
-  { name: "receitas", path: "/receitas", guest: true },
-  { name: "perfil", path: "/perfil", guest: true },
-  { name: "login", path: "/", guest: false }
+  { name: "início", path: "./", guest: true },
+  { name: "receitas", path: "receitas", guest: true },
+  { name: "perfil", path: "perfil", guest: true },
+  { name: "login", path: "./", guest: false }
 ];
 
 for (const route of routes) {
