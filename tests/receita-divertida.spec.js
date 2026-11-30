@@ -80,7 +80,7 @@ async function auditAccessibility(page, testInfo, pageName) {
   });
 
   console.log("RELATORIO_AXE=" + JSON.stringify(report));
-  expect(report.violationCount).toBeGreaterThanOrEqual(0);
+  expect(report.violationCount, `Violações WCAG encontradas em ${pageName}: ${JSON.stringify(report.violations)}`).toBe(0);
 }
 
 test("audita acessibilidade da tela de login", async ({ page }, testInfo) => {
