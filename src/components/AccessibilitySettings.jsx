@@ -9,7 +9,7 @@ export default function AccessibilitySettings({ settings, onChange }) {
           <strong>Modo escuro</strong>
           <p>Reduz a luminosidade geral da interface.</p>
         </div>
-        <button type="button" className={`switch ${settings.dark ? "on" : ""}`} onClick={() => toggle("dark")} aria-label={settings.dark ? "Desativar modo escuro" : "Ativar modo escuro"}>
+        <button type="button" className={`switch ${settings.dark ? "on" : ""}`} onClick={() => toggle("dark")} aria-label={settings.dark ? "Desativar modo escuro" : "Ativar modo escuro"} aria-pressed={settings.dark}>
           <span />
         </button>
       </div>
@@ -19,7 +19,7 @@ export default function AccessibilitySettings({ settings, onChange }) {
           <strong>Modo calmante</strong>
           <p>Remove transições e elementos mais chamativos.</p>
         </div>
-        <button type="button" className={`switch ${settings.calm ? "on" : ""}`} onClick={() => toggle("calm")} aria-label="Ativar modo calmante">
+        <button type="button" className={`switch ${settings.calm ? "on" : ""}`} onClick={() => toggle("calm")} aria-label="Ativar modo calmante" aria-pressed={settings.calm}>
           <span />
         </button>
       </div>
@@ -29,7 +29,7 @@ export default function AccessibilitySettings({ settings, onChange }) {
           <strong>Contraste</strong>
           <p>Aumenta a diferença entre texto, bordas e superfícies.</p>
         </div>
-        <button type="button" className={`switch ${settings.contrast ? "on" : ""}`} onClick={() => toggle("contrast")} aria-label="Ativar alto contraste">
+        <button type="button" className={`switch ${settings.contrast ? "on" : ""}`} onClick={() => toggle("contrast")} aria-label="Ativar alto contraste" aria-pressed={Boolean(settings.contrast)}>
           <span />
         </button>
       </div>
