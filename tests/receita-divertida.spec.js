@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test.beforeEach(async ({ page }, testInfo) => {
   await page.goto("./");
-  if (testInfo.title === "audita acessibilidade da tela de login") return;
+  if (testInfo.title.startsWith("audita acessibilidade")) return;
   await page.getByRole("button", { name: "Entrar sem conta" }).click();
   await expect(page.getByRole("heading", { name: /Olá! O que vamos preparar hoje\?/i })).toBeVisible();
 });
