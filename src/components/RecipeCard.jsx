@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import FavoriteButton from "./FavoriteButton";
 import RecipeImage from "./RecipeImage";
 
-export default function RecipeCard({ recipe, favorite, onToggleFavorite }) {
+export default function RecipeCard({ recipe, favorite, onToggleFavorite, headingLevel = 3 }) {\n  const RecipeHeading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article className="recipe-card">
       <div className="recipe-card-header">
@@ -20,7 +20,7 @@ export default function RecipeCard({ recipe, favorite, onToggleFavorite }) {
         </div>
 
         <Link to={`/receitas/${recipe.id}`} className="recipe-link">
-          <h3>{recipe.title}</h3>
+          <RecipeHeading>{recipe.title}</RecipeHeading>
         </Link>
 
         <div className="recipe-meta">
